@@ -3,7 +3,6 @@
 At first, you need an instance of [`node-steamcommunity`](https://github.com/DoctorMcKay/node-steamcommunity). Example:
 ```javascript
 const SteamCommunity = require('steamcommunity');
-
 let community = new SteamCommunity();
 ```
 
@@ -11,7 +10,6 @@ let community = new SteamCommunity();
 Then you can create new instance of `node-steam-badge-unlocker`. Example:
 ```javascript
 const SteamBadgeUnlocker = require('steam-badge-unlocker');
-
 let badgeUnlocker = new SteamBadgeUnlocker(community);
 ```
 
@@ -21,7 +19,7 @@ _No public properties defined at the moment._
 
 ## Constructor(community[, options])
 - `community` - **Required**. An object of `node-steamcommunity` instance with logged in user.
- > SteamCommunity instance will be used for communication with steam platform.
+  > SteamCommunity instance will be used for communication with steam platform.
 - `options` - Optional. An object with possible properties:
   - `apiKey` - steam web api key, in case if you already fetched api key, you can save the request and define it as property.
   - `apiToken` - steam web api token from [points shop](https://store.steampowered.com/points/shop). In case if you already fetched api token, you can save the request.
@@ -29,37 +27,45 @@ _No public properties defined at the moment._
 
 ***
 ## Default Getters
-### getCommunity(): `SteamCommunity`
+### getCommunity()
+: `SteamCommunity`
 Returns a community instance. 
 > _It will be used from extended methods to access SteamCommunity functions._
 
-### getLanguage(): `string`
+### getLanguage()
+: `string`
 Returns a used language. Default is **english**.
 > _It is important to use english, because most of parsers are using english textes to analyse the response results._
 
-### getProfileUrl(): `string`
+### getProfileUrl()
+: `string`
 Returns a link to logged in steam profile. Default is `https://steamcommunity.com/profiles/{steamId}`
 > _Will be used to call profile based urls._
 
-### getSessionId(): `string`
+### getSessionId()
+: `string`
 Returns steamcommunity web session id.
 > _SteamCommunity normally copy same cookies to api, community and store pages. One session id should be enough for all requests._
 
-### getSteamId(): `string`
+### getSteamId()
+: `string`
 Returns steam id.
-> _SteamCommunity.steamID will be copied as string and saved as internal static variable, that can be used with this method._
+> _SteamCommunity.steamID will be copied as string and saved as internal static variable, that will be used with this method._
 
-### getWebApiKey(): `Promise<string>`
+### getWebApiKey()
+: `Promise<string>`
 Returns steam api key if possible. It is empty string for limited accounts.
 > _This is one time request if api key is not defined with constructor options. The response will be cached and used for second calls._
 
-### getWebApiToken(): `Promise<string>`
+### getWebApiToken()
+: `Promise<string>`
 Returns steam api token. Promise will be rejected on failure.
 > _This is one time request if api token is not defined with constructor options. The response will be cached and used for second calls._
 
 ***
 ## Request Methods
-### get(options): `Promise<string | json>`
+### get(options)
+: `Promise<string | json>`
 Returns html result or json object in case of json: true. Promise will be rejected on http or steam errors.
 - `options` - [request module options](https://github.com/request/request#requestoptions-callback).
   - **`url`** - `string` - **Required**. Fully qualified url for requests.
@@ -96,7 +102,8 @@ if (json && json.notifications) {
 }
 ```
 
-### post(options): `Promise<string | json>`
+### post(options)
+: `Promise<string | json>`
 Returns html result or json object in case of json: true. Promise will be rejected on http or steam errors.
 - `options` - [request module options](https://github.com/request/request#requestoptions-callback).
   - **`url`** - `<string>` - **Required**. Fully qualified url for requests.
