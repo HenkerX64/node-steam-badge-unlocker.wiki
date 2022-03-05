@@ -25,6 +25,15 @@ _No public properties defined at the moment._
   - `apiToken` - steam web api token from [points shop](https://store.steampowered.com/points/shop). In case if you already fetched api token, you can save the request.
   - `customUrl` - customUrl from profile. For better quality of request based on profile url, you can predefine it here.
 
+
+***
+## Classes
+
+### createCommunityLeader(options)
+: [`CCommunityLeader`](../CCommunityLeader)
+Returns `CCommunityLeader` instance.
+- `options` - `<Object>` - **Required**. See `CCommunityLeader.options`.
+
 ***
 ## Default Getters
 ### getCommunity()
@@ -166,3 +175,56 @@ Clear discovery queue for single app id.
 : `Promise<{queue: Array<number>}>`
 Generate new discovery queue of 11 games.
 - `eQueueType` - `<number>`. Default: **0**. Unknown queue type.
+
+### getAllContentHome(subSection[, params])
+: `Promise<html>`
+Returns short html content of last 10 entries for specific sub section.
+- `subSection` - `<string>` - **Required**. Possible values see in [ESubSection](../ESubSection).
+- `params` - `<{qs: Object, headers: Object}>`.
+  - `qs`: Get query parameters like: `p` for page number or `browsefilter`.
+  - `headers`: are headers object.
+
+### getCommunityBadgeProgress(apiKey[, badgeId])
+### setFavoriteBadge(badgeId[, isCommunityItem])
+### craftBadge(appId[, borderColor[, levels]])
+### getAppIdsReadyForCrafting([levels])
+### getCommunityBadgeProgressFromProfile([badgeId])
+
+### getBroadcastManifest(steamId)
+### getBroadcastTrendLinks([params])
+
+### discussionsSearch(query)
+#### discussionsGameForumSearch(query[, listType]) - `deprecated`
+
+### getGuidesTrendLinks([params])
+
+### selectAvatar(appId[, selectedAvatar])
+### setProfileBackground(itemId)
+### getOwnedProfileItems()
+### logFriendActivityUpvote()
+### getUserNews([start])
+### getLastFriendPosts([minPosts])
+### voteContent(params)
+### addGameRecommendation(appId, comment[, rateUp])
+### deleteGameRecommendation(appId)
+
+### subscribeToSharedFile(fileId, appId)
+### unsubscribeFromSharedFile(fileId, appId)
+### getSharedFileDetails(fileId[, params])
+### voteSharedFile(fileId[, up])
+### deleteSharedFile(fileId[, appId[, fileType]])
+### postSharedFileComment(steamId, fileId, comment[, count])
+### deleteSharedFileComment(steamId, fileId, commentId[, count])
+
+### getProfileVideos([params])
+### fetchYoutubeVideos()
+### postYoutubeVideo(youtubeIds[, appId[, otherAssoc]])
+### setYoutubeCookies(cookies)
+
+### makeNavCookie(snr, url)
+### modifyWishlist(navRef, appId, remove)
+### addToWishlist(appId[, navRef])
+### removeFromWishlist(appId[, navRef])
+
+### getWorkshopTrendLinks([params])
+### uploadScreenshot(appId, title, description, file)
