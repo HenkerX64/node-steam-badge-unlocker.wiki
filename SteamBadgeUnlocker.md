@@ -142,3 +142,27 @@ await badgeUnlocker.post({
 }).catch(error => console.log(error));
 
 ```
+
+
+## Methods
+
+
+### finishDiscoveryQueue()
+: `Promise<Array<html>>`
+Create new discovery queue and clear for all game ids automatically.
+
+**Examples:**
+```javascript
+badgeUnlocker.finishDiscoveryQueue().then(() => console.log('discovery queue done'), e => console.log(e));
+```
+
+#### clearDiscoveryQueueAppId(appId[, queueAppId])
+: `Promise<html>`
+Clear discovery queue for single app id.
+- `appId` - `<number>` - **Required**. Game id.
+- `queueAppId` - `<number>`. Default: **10**. App id for clearing requests.
+
+#### generateNewDiscoveryQueue([eQueueType])
+: `Promise<{queue: Array<number>}>`
+Generate new discovery queue of 11 games.
+- `eQueueType` - `<number>`. Default: **0**. Unknown queue type.
