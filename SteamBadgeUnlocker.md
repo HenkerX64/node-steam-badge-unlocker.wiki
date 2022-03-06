@@ -185,10 +185,22 @@ Returns short html content of last 10 entries for specific sub section.
   - `headers`: are headers object.
 
 ### getCommunityBadgeProgress(apiKey[, badgeId])
+: `Promise<{response: {quests?: Array<{questid: number, completed: boolean}>}>`
+
+Gets all the quests needed to get the specified badge, and which are completed.
+- `apiKey` - `<string>` - **Required**.
+- `badgeId` - `<number>`. Default: **2** - Steam Community Badge.
+
+### getCommunityBadgeProgressFromProfile([badgeId])
+: `Promise<{response: {quests?: Array<{questid: number, completed: boolean}>}>`
+
+Gets all the quests needed to get the specified badge, and which are completed.
+- `badgeId` - `<number>`. Default: **2** - Steam Community Badge.
+> This option works only for mapped badges. At the moment it is only Steam Community Badge with id: 2.
+
 ### setFavoriteBadge(badgeId[, isCommunityItem])
 ### craftBadge(appId[, borderColor[, levels]])
 ### getAppIdsReadyForCrafting([levels])
-### getCommunityBadgeProgressFromProfile([badgeId])
 
 ### getBroadcastManifest(steamId)
 ### getBroadcastTrendLinks([params])
